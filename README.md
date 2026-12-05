@@ -68,6 +68,21 @@ can differ slightly. Note: these five runs were made before the script was commi
 `git_commit` fields (`6b6d48b`, `0975a83`) predate the script; the code that produced all five is
 exactly the version in commit `4ed77c5`.
 
+## Autoencoder
+
+Tzu-Yang's four versions (`ae`, `ae_local`, `ae_global`, `spae`) share the
+network and settings in `config.AEConfig`. Both structure terms use the supplied
+50 PCs; reconstruction uses the 2,000 scaled genes.
+
+    python scripts/run_autoencoder.py --set dev5k --seeds 0 --device cpu
+    python -m unittest discover -s tests -v
+
+See [the AE handoff](docs/AUTOENCODER_HANDOFF.md) for the validation grid, final
+GPU commands, and output format; [methods slide content](docs/METHODS_SLIDES.md)
+for the architecture and ablations. Grid trials do not select a winning weight
+or export test embeddings. The team's common validation metrics select weights
+before final held-out evaluation.
+
 ## Team rules
 
 - One codebase: run the same commit; fixes go into the repo, then everyone pulls.

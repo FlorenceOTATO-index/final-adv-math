@@ -1,7 +1,7 @@
 """
 Parametric UMAP baseline on the processed Zheng68k data.
 
-For each dimension d (default: 2) and seed (default: 0-2):
+For each dimension d (default: 2) and seed (default: 0-4):
   - fit ParametricUMAP on the training cells' 50 PCs (same input space as the other baselines),
   - embed validation and held-out test cells with transform(). The encoder is a neural network,
     so this is a direct mapping of new cells, not an approximation,
@@ -42,11 +42,21 @@ def git_commit():
         return "unknown"
 
 
+def git_dirty():
+    """True if any .py file is modified or uncommitted, so git_commit may not be the code that ran."""
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all",
+                                       "--", "*.py"], stderr=subprocess.DEVNULL, text=True)
+        return bool(out.strip())
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", default="full", choices=["full", "dev5k", "sub20k"])
     ap.add_argument("--dims", default="2")
-    ap.add_argument("--seeds", default="0,1,2")
+    ap.add_argument("--seeds", default="0,1,2,3,4")
     ap.add_argument("--data-dir", default=config.DATA_DIR)
     ap.add_argument("--emb-dir", default=config.EMB_DIR)
     ap.add_argument("--results-dir", default=os.path.join(os.path.dirname(os.path.dirname(
@@ -105,6 +115,7 @@ def main():
                 "n_train": int(len(Xtr)), "n_val": int(len(Xva)), "n_test": int(len(Xte)),
                 "embedding_file": os.path.basename(emb_path),
                 "git_commit": git_commit(),
+                "git_dirty": git_dirty(),
                 "machine": f"{platform.platform()} | {platform.processor() or platform.machine()} "
                            f"| {device}",
                 "umap_version": getattr(umap, "__version__", "unknown"),

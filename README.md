@@ -59,6 +59,15 @@ training cells' 50 PCs only; validation and test cells are embedded afterwards w
 `PaCMAP.transform(X, basis=train)` (approximate, since PaCMAP is nonparametric). Each run's JSON in
 `results/` records this, plus timing and machine.
 
+`scripts/run_parametric_umap.py`: Parametric UMAP (umap-learn defaults: n_neighbors=15,
+min_dist=0.1, default 3 x 100-unit encoder) fit on the training cells' 50 PCs only; validation and
+test cells go through the trained encoder with `ParametricUMAP.transform(X)`, a direct mapping (not
+an approximation). Run at 2-D with seeds 0-4 (`pumap_d2_s{seed}`); median fit time 340 s on an
+Apple-silicon Mac CPU. TensorFlow training is not fully deterministic, so a rerun with the same seed
+can differ slightly. Note: these five runs were made before the script was committed, so their JSON
+`git_commit` fields (`6b6d48b`, `0975a83`) predate the script; the code that produced all five is
+exactly the version in commit `4ed77c5`.
+
 ## Team rules
 
 - One codebase: run the same commit; fixes go into the repo, then everyone pulls.

@@ -8,5 +8,6 @@ DATA_ROOT = os.environ.get("DATA220_DRIVE", "/content/drive/MyDrive/DATA220-zhen
 DATA_DIR = os.path.join(DATA_ROOT, "data")
 EMB_DIR = os.path.join(DATA_ROOT, "embeddings")
 MODEL_DIR = os.path.join(DATA_ROOT, "models")
+FIG_DIR = os.path.join(DATA_ROOT, "figures")
 
 SEEDS = [0, 1, 2, 3, 4]

@@ -1,0 +1,56 @@
+# Structure-Preserving Autoencoders for Single-Cell Dimensionality Reduction
+
+DATA 220 (Fall 2026), Group 4: Tzu-Yang Huang, Natnicha Piriyawatana, Amy Tan, Haozhe Wang, Jue Wang.
+
+We compare a structure-preserving autoencoder (reconstruction + local + global loss terms, with
+ablations) against PCA, t-SNE, UMAP and PaCMAP on the Zheng68k PBMC dataset, measuring local and
+global structure preservation on held-out cells.
+
+## Setup
+
+    conda create -n sc python=3.11 -y
+    conda activate sc
+    pip install -r requirements.txt
+
+Code lives in this repo. Data, embeddings and models live in the shared Google Drive folder
+(`data/`, `embeddings/`, `models/`). Set `DATA220_DRIVE` to your local path of that folder
+(Colab: mount Drive and the default in `config.py` works):
+
+    # Mac (zsh), once:
+    echo 'export DATA220_DRIVE="$HOME/Library/CloudStorage/GoogleDrive-<email>/My Drive/<folder>"' >> ~/.zshrc
+    # Windows, once (then reopen the terminal):
+    setx DATA220_DRIVE "G:\My Drive\<folder>"
+
+## Data
+
+Processed files on Drive under `data/`: `full.npz`, `dev5k.npz`, `sub20k.npz`, `meta.json`.
+Load with one call:
+
+    from data import load_set
+    d = load_set("dev5k")   # or "sub20k" / "full"
+
+**Source:** original 10x Genomics Zheng68k matrix (fresh_68k_pbmc_donor_a, filtered) with the
+authors' published cell-type labels (10XGenomics/single-cell-3prime-paper). We do not use
+scvelo's copy, which contains only spliced counts (median 148 genes/cell vs. 525).
+
+**Summary:** 68,537 cells after light QC (at least 100 genes, at most 10% mitochondrial),
+11 cell types. Stratified split (seed 42): train 49,346 / validation 5,483 / test 13,708.
+All data-dependent preprocessing (gene filter, 2,000 HVGs, scaling clipped at 10, 50 PCs) is
+fitted on train+validation cells only and applied to test cells. `neighbors_train` holds the
+15 nearest neighbors of each training cell on the 50 PCs. `dev5k` (5,001 cells) and `sub20k`
+(19,999 cells) keep the same split, stratified by cell type. All settings are in `meta.json`.
+
+**To reproduce** (not needed; the processed data is already on Drive):
+
+    mkdir -p raw && cd raw
+    curl -L -O https://cf.10xgenomics.com/samples/cell-exp/1.1.0/fresh_68k_pbmc_donor_a/fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz
+    curl -L -O https://raw.githubusercontent.com/10XGenomics/single-cell-3prime-paper/master/pbmc68k_analysis/68k_pbmc_barcodes_annotation.tsv
+    tar -xzf fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz && cd ..
+    python scripts/prepare_data.py      # writes to data_out/ unless DATA220_DRIVE is set
+
+## Team rules
+
+- One codebase: run the same commit; fixes go into the repo, then everyone pulls.
+- Data files are written once and only read; nobody regenerates them.
+- Save each run to `{method}_d{d}_s{seed}` (JSON metrics in `results/`, embeddings on Drive).
+- Choose settings on the validation split only; look at test results only for the final table.

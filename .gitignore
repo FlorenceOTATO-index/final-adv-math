@@ -1,0 +1,19 @@
+# data and large files live on the shared Google Drive folder, not in git
+raw/
+data_out/
+data/
+embeddings/
+models/
+*.npz
+*.npy
+*.h5ad
+*.pt
+*.mtx
+*.tar.gz
+
+# Python / OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/

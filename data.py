@@ -7,6 +7,7 @@ Load the processed Zheng68k files with one call.
     d["pcs_train"], d["pcs_val"], d["pcs_test"]  # 50 PCs, float32
     d["y_train"], d["y_val"], d["y_test"]        # integer cell-type labels
     d["neighbors_train"]                         # (n_train, 15) neighbor rows within X_train
+    d["neighbors_val"]                           # (n_val, 15) neighbor rows within X_val
     d["class_names"]                             # label index -> cell-type name
 
 Files are read from config.DATA_DIR (the shared Google Drive folder).
@@ -33,6 +34,12 @@ def load_set(name="dev5k", data_dir=DATA_DIR):
         out[f"pcs_{part}"] = z["pcs"][m]
         out[f"y_{part}"] = z["y"][m]
         out[f"cell_ids_{part}"] = z["cell_ids"][m]
+    # Neighbor table within the validation cells (same rule as neighbors_train: 15-NN on the
+    # 50 PCs, self excluded), so a validation loss with the local term never looks outside val.
+    k = out["neighbors_train"].shape[1]
+    from sklearn.neighbors import NearestNeighbors
+    nn = NearestNeighbors(n_neighbors=k + 1).fit(out["pcs_val"])
+    out["neighbors_val"] = nn.kneighbors(out["pcs_val"], return_distance=False)[:, 1:].astype(np.int32)
     return out
 
 

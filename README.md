@@ -33,11 +33,15 @@ Load with one call:
 authors' published cell-type labels (10XGenomics/single-cell-3prime-paper). We do not use
 scvelo's copy, which contains only spliced counts (median 148 genes/cell vs. 525).
 
-**Summary:** 68,537 cells after light QC (at least 100 genes, at most 10% mitochondrial),
-11 cell types. Stratified split (seed 42): train 49,346 / validation 5,483 / test 13,708.
+**Summary:** 68,579 labeled cells x 32,738 genes; light per-cell QC (at least 100 detected
+genes, at most 10% mitochondrial counts) removed 42 cells, leaving 68,537 cells. Labels come from
+the `celltype` column of the authors' annotation file; 11 cell types: CD14+ Monocyte, CD19+ B,
+CD34+, CD4+ T Helper2, CD4+/CD25 T Reg, CD4+/CD45RA+/CD25- Naive T, CD4+/CD45RO+ Memory,
+CD56+ NK, CD8+ Cytotoxic T, CD8+/CD45RA+ Naive Cytotoxic, Dendritic. Stratified split (seed 42): train 49,346 / validation 5,483 / test 13,708.
 All data-dependent preprocessing (gene filter, 2,000 HVGs, scaling clipped at 10, 50 PCs) is
 fitted on train+validation cells only and applied to test cells. `neighbors_train` holds the
-15 nearest neighbors of each training cell on the 50 PCs. `dev5k` (5,001 cells) and `sub20k`
+15 nearest neighbors of each training cell among training cells only (validation excluded),
+on the 50 PCs; `load_set` also returns `neighbors_val`, built the same way within validation cells. `dev5k` (5,001 cells) and `sub20k`
 (19,999 cells) keep the same split, stratified by cell type. All settings are in `meta.json`.
 
 **To reproduce** (not needed; the processed data is already on Drive):
@@ -47,6 +51,13 @@ fitted on train+validation cells only and applied to test cells. `neighbors_trai
     curl -L -O https://raw.githubusercontent.com/10XGenomics/single-cell-3prime-paper/master/pbmc68k_analysis/68k_pbmc_barcodes_annotation.tsv
     tar -xzf fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz && cd ..
     python scripts/prepare_data.py      # writes to data_out/ unless DATA220_DRIVE is set
+
+## Baselines
+
+`scripts/run_pacmap.py`: PaCMAP (n_neighbors=10, MN_ratio=0.5, FP_ratio=2.0, PCA init) fit on the
+training cells' 50 PCs only; validation and test cells are embedded afterwards with
+`PaCMAP.transform(X, basis=train)` (approximate, since PaCMAP is nonparametric). Each run's JSON in
+`results/` records this, plus timing and machine.
 
 ## Team rules
 

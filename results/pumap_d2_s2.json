@@ -1,0 +1,26 @@
+{
+  "method": "pumap",
+  "dataset": "full",
+  "d": 2,
+  "seed": 2,
+  "input": "50 PCs (pcs_train / pcs_val / pcs_test)",
+  "config": {
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "euclidean",
+    "n_epochs": null,
+    "encoder": "umap-learn default (3 x 100-unit dense ReLU)",
+    "new_cells": "ParametricUMAP.transform(X): direct encoder mapping"
+  },
+  "reproducibility_note": "TensorFlow training is not bit-for-bit deterministic; results can vary slightly between reruns even with a fixed seed (random_state + tf.keras.utils.set_random_seed).",
+  "fit_time_s": 340.16,
+  "embed_val_test_time_s": 0.08,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "embedding_file": "pumap_d2_s2.npz",
+  "git_commit": "0975a83",
+  "machine": "macOS-26.2-arm64-arm-64bit | arm | CPU",
+  "umap_version": "0.6.0",
+  "tensorflow_version": "2.22.0"
+}

@@ -1,0 +1,28 @@
+{
+  "method": "tsne",
+  "d": 2,
+  "seed": 1,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.17663,
+      "trustworthiness": 0.9256293585056838,
+      "distance_spearman": 0.555834173659569,
+      "triplet_accuracy": 0.6989576455995038,
+      "celltype_accuracy": 0.6553,
+      "metrics_time_s": 8.56
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.13737005289075324,
+      "trustworthiness": 0.9048823695070793,
+      "distance_spearman": 0.5762282129057179,
+      "triplet_accuracy": 0.7003502101260757,
+      "celltype_accuracy": 0.6605872697428415,
+      "metrics_time_s": 2.36
+    }
+  },
+  "run_record": "tsne_d2_s1.json"
+}

@@ -1,0 +1,28 @@
+{
+  "method": "pumap",
+  "d": 2,
+  "seed": 4,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.07006,
+      "trustworthiness": 0.876312191897441,
+      "distance_spearman": 0.793546253833362,
+      "triplet_accuracy": 0.7214753016025449,
+      "celltype_accuracy": 0.6399,
+      "metrics_time_s": 9.3
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.08464344337041765,
+      "trustworthiness": 0.8637273474707249,
+      "distance_spearman": 0.7957166697408335,
+      "triplet_accuracy": 0.722763658194917,
+      "celltype_accuracy": 0.63943096844793,
+      "metrics_time_s": 2.34
+    }
+  },
+  "run_record": "pumap_d2_s4.json"
+}

@@ -1,0 +1,28 @@
+{
+  "method": "pca",
+  "d": 2,
+  "seed": 0,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.020139999999999998,
+      "trustworthiness": 0.7818565125945215,
+      "distance_spearman": 0.8964544743073529,
+      "triplet_accuracy": 0.7831562731328652,
+      "celltype_accuracy": 0.6358,
+      "metrics_time_s": 8.14
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.030348349443735184,
+      "trustworthiness": 0.7802383307060164,
+      "distance_spearman": 0.895740418937989,
+      "triplet_accuracy": 0.7826395837502501,
+      "celltype_accuracy": 0.6337771293087726,
+      "metrics_time_s": 2.27
+    }
+  },
+  "run_record": "pca_d2_s0.json"
+}

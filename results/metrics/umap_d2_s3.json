@@ -1,0 +1,28 @@
+{
+  "method": "umap",
+  "d": 2,
+  "seed": 3,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.09757,
+      "trustworthiness": 0.8899202654113877,
+      "distance_spearman": 0.7799285769282647,
+      "triplet_accuracy": 0.7311085769161515,
+      "celltype_accuracy": 0.6436,
+      "metrics_time_s": 8.0
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.10824366222870692,
+      "trustworthiness": 0.8898510881328254,
+      "distance_spearman": 0.7765534860771369,
+      "triplet_accuracy": 0.7352111266760056,
+      "celltype_accuracy": 0.6356009483859201,
+      "metrics_time_s": 2.24
+    }
+  },
+  "run_record": "umap_d2_s3.json"
+}

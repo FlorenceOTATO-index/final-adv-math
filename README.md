@@ -89,3 +89,26 @@ before final held-out evaluation.
 - Data files are written once and only read; nobody regenerates them.
 - Save each run to `{method}_d{d}_s{seed}` (JSON metrics in `results/`, embeddings on Drive).
 - Choose settings on the validation split only; look at test results only for the final table.
+
+## Metrics
+
+`metrics.py`: `evaluate_embedding(original, embedding, labels, train_embedding=None, train_labels=None)`,
+used for every method. `original` is always the 50 PCs (`pcs_*` from `load_set`). Each split
+is scored on a fixed sample of at most 10,000 cells, the same for every method.
+
+| Metric | Measures | 1.0 means |
+|---|---|---|
+| `knn_preservation` (k = 10) | local structure | every cell keeps all 10 original neighbours |
+| `trustworthiness` (k = 10) | local structure | no false neighbours in the embedding |
+| `distance_spearman` | global structure | pairwise distances keep their rank order |
+| `triplet_accuracy` | global structure | "which of two cells is farther" is always kept |
+| `celltype_accuracy` | biological usefulness | k-NN (fitted on training cells) predicts every cell type |
+
+    python scripts/run_metrics.py --set full                 # train + val for every run with an embedding
+    python scripts/make_results_table.py --split val
+    python scripts/run_metrics.py --set full --include-test  # final table only
+    python scripts/make_results_table.py --split test
+    python -m pytest -q                                      # metrics tests
+
+Metrics files go to `results/metrics/{run name}.json`; run records are never edited.
+On 10,000 cells one evaluation takes about 4 s and peaks around 2.5 GB of RAM.

@@ -1,0 +1,28 @@
+{
+  "method": "pacmap",
+  "d": 2,
+  "seed": 4,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.07358,
+      "trustworthiness": 0.8701982572988132,
+      "distance_spearman": 0.7918932176056038,
+      "triplet_accuracy": 0.7523057839665487,
+      "celltype_accuracy": 0.6455,
+      "metrics_time_s": 7.73
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.09673536385190588,
+      "trustworthiness": 0.8710076429444262,
+      "distance_spearman": 0.7979054401003365,
+      "triplet_accuracy": 0.7505903542125275,
+      "celltype_accuracy": 0.620098486230166,
+      "metrics_time_s": 2.26
+    }
+  },
+  "run_record": "pacmap_d2_s4.json"
+}

@@ -1,0 +1,22 @@
+{
+  "method": "tsne",
+  "dataset": "full",
+  "d": 2,
+  "seed": 2,
+  "fit_on": "training cells only",
+  "config": {
+    "input": "50 PCs (pcs_*)",
+    "perplexity": 30,
+    "initialization": "pca",
+    "negative_gradient_method": "fft (auto)",
+    "new_cells": "openTSNE TSNEEmbedding.transform (approximate)"
+  },
+  "fit_time_s": 40.92,
+  "embed_val_test_time_s": 7.86,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "embedding_file": "tsne_d2_s2.npz",
+  "git_commit": "6b6d48b",
+  "machine": "macOS-27.0-arm64-arm-64bit | arm | CPU"
+}

@@ -1,0 +1,22 @@
+{
+  "method": "umap",
+  "dataset": "full",
+  "d": 2,
+  "seed": 1,
+  "fit_on": "training cells only",
+  "config": {
+    "input": "50 PCs (pcs_*)",
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "new_cells": "umap.transform (approximate)",
+    "note": "random_state set for reproducibility, which disables UMAP's parallelism"
+  },
+  "fit_time_s": 16.57,
+  "embed_val_test_time_s": 1.59,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "embedding_file": "umap_d2_s1.npz",
+  "git_commit": "6b6d48b",
+  "machine": "macOS-27.0-arm64-arm-64bit | arm | CPU"
+}

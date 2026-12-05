@@ -1,0 +1,20 @@
+{
+  "method": "pca",
+  "dataset": "full",
+  "d": 2,
+  "seed": 0,
+  "fit_on": "training cells only",
+  "config": {
+    "input": "2,000 scaled HVGs (X_*)",
+    "svd_solver": "full",
+    "new_cells": "pca.transform (exact)"
+  },
+  "fit_time_s": 3.51,
+  "embed_val_test_time_s": 0.03,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "embedding_file": "pca_d2_s0.npz",
+  "git_commit": "6b6d48b",
+  "machine": "macOS-27.0-arm64-arm-64bit | arm | CPU"
+}

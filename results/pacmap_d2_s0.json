@@ -1,0 +1,24 @@
+{
+  "method": "pacmap",
+  "dataset": "full",
+  "d": 2,
+  "seed": 0,
+  "input": "50 PCs (pcs_train / pcs_val / pcs_test)",
+  "config": {
+    "n_neighbors": 10,
+    "MN_ratio": 0.5,
+    "FP_ratio": 2.0,
+    "init": "pca",
+    "save_tree": true,
+    "new_cells": "PaCMAP.transform(X, basis=train PCs), approximate"
+  },
+  "fit_time_s": 5.94,
+  "embed_val_test_time_s": 1.0,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "embedding_file": "pacmap_d2_s0.npz",
+  "git_commit": "7941bb2",
+  "machine": "macOS-27.0-arm64-arm-64bit | arm | CPU",
+  "pacmap_version": "0.9.1"
+}

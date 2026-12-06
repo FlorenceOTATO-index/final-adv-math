@@ -24,6 +24,15 @@
       "triplet_accuracy": 0.7511306784070442,
       "celltype_accuracy": 0.6618639430968448,
       "metrics_time_s": 2.2
+    },
+    "test": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.0371,
+      "trustworthiness": 0.8502828313886525,
+      "distance_spearman": 0.7762473609595506,
+      "triplet_accuracy": 0.749314767020787,
+      "celltype_accuracy": 0.6608,
+      "metrics_time_s": 8.23
     }
   },
   "run_record": "ae_d2_s0.json"

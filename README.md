@@ -17,9 +17,9 @@ Code lives in this repo. Data, embeddings and models live in the shared Google D
 (Colab: mount Drive and the default in `config.py` works):
 
     # Mac (zsh), once:
-    echo 'export DATA220_DRIVE="$HOME/Library/CloudStorage/GoogleDrive-<email>/My Drive/<folder>"' >> ~/.zshrc
+    echo 'export DATA220_DRIVE="$HOME/Library/CloudStorage/GoogleDrive-<email>/My Drive/DATA220-zheng68k"' >> ~/.zshrc
     # Windows, once (then reopen the terminal):
-    setx DATA220_DRIVE "G:\My Drive\<folder>"
+    setx DATA220_DRIVE "G:\My Drive\DATA220-zheng68k"
 
 ## Data
 
@@ -112,3 +112,34 @@ is scored on a fixed sample of at most 10,000 cells, the same for every method.
 
 Metrics files go to `results/metrics/{run name}.json`; run records are never edited.
 On 10,000 cells one evaluation takes about 4 s and peaks around 2.5 GB of RAM.
+
+## Figures
+
+All figure scripts save to `config.FIG_DIR` (the `figures/` folder on Drive) and take names
+and colors from `scripts/plot_style.py`. Add `--pdf` to any of them for a PDF copy. Metric
+plots use the validation split by default (`plot_tradeoff.py --split`, default `val`); use
+`--split test` only for the final pass. `plot_generalization.py` always compares train with val.
+
+`scripts/plot_tradeoff.py`: local vs global structure, one point per method (mean ± SD over
+seeds), with gray lines along the autoencoder ablation once those runs are scored.
+
+    python scripts/plot_tradeoff.py                                          # d=2, val
+    python scripts/plot_tradeoff.py --x knn_preservation --y triplet_accuracy
+    python scripts/plot_tradeoff.py --d 10
+    # -> tradeoff_d{d}_{split}_{x}_vs_{y}.png
+
+`scripts/plot_generalization.py`: change in trustworthiness and distance correlation from
+training to validation cells per method (mean ± SD over seeds; closer to 0 = generalizes
+better). Caveat: train is currently scored on a 10,000-cell sample and val on all 5,483 cells,
+and these metrics depend somewhat on the number of cells scored, so part of each gap may come
+from sample size; the comparison between methods is still fair.
+
+    python scripts/plot_generalization.py                                    # d=2
+    # -> generalization_d{d}_val.png
+
+`scripts/plot_embeddings.py`: 2-D embedding of training cells next to test cells, with one
+fixed color per cell type across all methods. Runs without test embeddings (autoencoder runs
+before the final pass) show validation cells instead.
+
+    python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap   # seed 0
+    # -> {method}_d2_s{seed}.png

@@ -4,6 +4,9 @@ Generalization: how much each method's structure scores change from training to 
 For every method and seed, computes (val - train) for trustworthiness (local structure) and
 distance_spearman (global structure), then mean ± SD across seeds. Values near 0 mean the
 embedding of new cells keeps the structure as well as the embedding of the training cells.
+Caveat: train is currently scored on a 10,000-cell sample and val on all 5,483 cells, and these
+metrics depend somewhat on the number of cells scored, so part of each gap may come from the
+sample size; the comparison between methods is still fair (same for every method).
 
 Reads only the top-level files results/metrics/{method}_d{d}_s{seed}.json (same rules as
 plot_tradeoff.py); the autoencoder versions appear automatically once their metrics exist.

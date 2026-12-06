@@ -6,6 +6,9 @@ can be compared directly. Both panels share the same axis limits.
 
 Reads EMB_DIR/{method}_d2_s{seed}{suffix}.npz (keys emb_train, emb_test) and writes
 FIG_DIR/{method}_d2_s{seed}{suffix}.png (and .pdf with --pdf).
+If the file has no emb_test (autoencoder runs before the final pass), the right panel shows
+the validation cells (emb_val) instead and a note is printed.
+Method names come from plot_style.METHOD_LABELS.
 
 Run from the repo root:
     python scripts/plot_embeddings.py --methods pacmap
@@ -19,8 +22,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
 from data import load_set  # noqa: E402
+from plot_style import METHOD_LABELS  # noqa: E402
 
 # One fixed color per cell type, used in every figure. Keyed by name, not label index,
 # so the mapping cannot shift if the label order ever changes.
@@ -38,8 +43,6 @@ CELLTYPE_COLORS = {
     "Dendritic": "#3B3B3B",
 }
 
-METHOD_LABELS = {"pca": "PCA", "tsne": "t-SNE", "umap": "UMAP", "pacmap": "PaCMAP",
-                 "pumap": "Parametric UMAP", "ae": "Autoencoder"}
 
 
 def scatter(ax, emb, y, colors, title, rng):
@@ -65,11 +68,17 @@ def plot_one(name, d, emb_dir, fig_dir, pdf):
         print(f"missing {path}, skipped", flush=True)
         return
     z = np.load(path)
-    emb_tr, emb_te = z["emb_train"], z["emb_test"]
+    emb_tr = z["emb_train"]
+    if "emb_test" in z.files:
+        emb_te, y_te, right_title = z["emb_test"], d["y_test"], "Test cells"
+    else:
+        # e.g. autoencoder runs made without --export-test: show validation cells instead
+        emb_te, y_te, right_title = z["emb_val"], d["y_val"], "Validation cells"
+        print(f"note: {name} has no emb_test; plotting validation cells instead", flush=True)
     if emb_tr.shape[1] != 2:
         print(f"{name} is {emb_tr.shape[1]}-D, not 2-D, skipped", flush=True)
         return
-    if len(emb_tr) != len(d["y_train"]) or len(emb_te) != len(d["y_test"]):
+    if len(emb_tr) != len(d["y_train"]) or len(emb_te) != len(y_te):
         raise ValueError(f"{name}: embedding sizes do not match the loaded data set "
                          f"(check --set)")
 
@@ -87,7 +96,7 @@ def plot_one(name, d, emb_dir, fig_dir, pdf):
     rng = np.random.default_rng(0)
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.2), constrained_layout=True)
     scatter(axes[0], emb_tr, d["y_train"], colors, "Training cells", rng)
-    scatter(axes[1], emb_te, d["y_test"], colors, "Test cells", rng)
+    scatter(axes[1], emb_te, y_te, colors, right_title, rng)
     for ax in axes:
         ax.set_xlim(lo[0] - pad[0], hi[0] + pad[0])
         ax.set_ylim(lo[1] - pad[1], hi[1] + pad[1])

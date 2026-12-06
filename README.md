@@ -122,6 +122,45 @@ separate search).
 limit. Seed 0 of every version reproduced its grid trial exactly, so GPU runs repeat with the
 same seed.
 
+## Validation results (all 72 runs, before the test split)
+
+Full table: `results/summary_val.csv` (mean ± SD over 5 seeds; validation cells only).
+Seed 0 of every autoencoder version reproduces its grid trial to within 5e-7.
+
+| Method | d | Trustworthiness | Distance corr. | Triplet acc. | k-NN pres. | Cell-type acc. |
+|---|---|---|---|---|---|---|
+| t-SNE | 2 | **0.905** | 0.571 | 0.696 | **0.137** | 0.657 |
+| UMAP | 2 | 0.889 | 0.785 | 0.735 | 0.109 | 0.636 |
+| PaCMAP | 2 | 0.871 | 0.799 | 0.751 | 0.097 | 0.624 |
+| Parametric UMAP | 2 | 0.862 | 0.794 | 0.726 | 0.084 | 0.637 |
+| PCA | 2 | 0.780 | **0.896** | 0.783 | 0.030 | 0.634 |
+| AE | 2 | 0.845 | 0.717 ± 0.119 | 0.739 | 0.057 | **0.663** |
+| AE + local | 2 | 0.844 | 0.708 | 0.718 | 0.064 | 0.646 |
+| AE + global | 2 | 0.849 | 0.860 | 0.777 | 0.058 | 0.662 |
+| SP-AE | 2 | 0.832 | 0.877 | **0.792** | 0.047 | 0.650 |
+| UMAP | 10 | 0.935 | 0.823 | 0.749 | 0.163 | 0.658 |
+| PaCMAP | 10 | 0.914 | 0.821 | 0.760 | 0.128 | 0.641 |
+| PCA | 10 | 0.880 | 0.948 | 0.845 | 0.093 | 0.688 |
+| AE | 10 | 0.908 | 0.885 | 0.791 | 0.113 | 0.675 |
+| AE + local | 10 | 0.935 | 0.806 | 0.731 | 0.166 | 0.675 |
+| AE + global | 10 | 0.929 | 0.941 | 0.824 | 0.140 | 0.684 |
+| SP-AE | 10 | **0.949** | **0.960** | **0.860** | **0.209** | **0.689** |
+
+Reading:
+- **10-D:** SP-AE is best on every metric, including both local (trustworthiness, k-NN)
+  and global (distance correlation, triplet) structure.
+- **2-D:** the autoencoders keep global structure close to PCA while keeping local
+  structure far better than PCA, but stay below t-SNE/UMAP/PaCMAP on local structure.
+- **The local term alone does not help at 2-D** (AE + local ≈ plain AE on trustworthiness,
+  at every weight in the grid). At 10-D it raises trustworthiness (0.908 → 0.935).
+- Plain AE at 2-D is unstable across seeds (distance correlation SD 0.12).
+- Cell-type accuracy is 0.62–0.69 for every method (overlapping T-cell labels), so it
+  separates methods less than the structure metrics.
+
+Robustness: re-scoring global structure against the 2,000 genes instead of the 50 PCs
+(`scripts/check_reference_space.py`) keeps the method ranking (rank correlation 0.95 at 2-D,
+0.93 at 10-D).
+
 ## Team rules
 
 - One codebase: run the same commit; fixes go into the repo, then everyone pulls.

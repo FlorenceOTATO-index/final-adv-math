@@ -145,3 +145,32 @@ def test_weight_search_runs_are_found_and_not_averaged_together(tmp_path):
     table = pd.read_csv(res_dir / "summary_val_search_full.csv")
     assert len(table) == 2                                    # one row per weight setting
     assert set(table["lambda_local"]) == {0.1, 10.0}
+
+
+def test_adding_test_split_keeps_earlier_scores(tmp_path):
+    """--include-test on an already-scored run adds 'test' and leaves train/val byte-identical."""
+    import json, subprocess, sys, os
+    rng = np.random.default_rng(2)
+    n = 300
+    split = np.repeat([0, 1, 2], [200, 50, 50])
+    y = rng.integers(0, 3, n)
+    pcs = (rng.normal(scale=8, size=(3, 50))[y] + rng.normal(size=(n, 50))).astype(np.float32)
+    data_dir, emb_dir, res_dir = tmp_path / "data", tmp_path / "emb", tmp_path / "results"
+    for p in (data_dir, emb_dir, res_dir):
+        p.mkdir()
+    np.savez(data_dir / "full.npz", X=np.zeros((n, 5), np.float32), pcs=pcs, y=y, split=split,
+             cell_ids=np.arange(n), neighbors_train=np.zeros((200, 15), np.int32))
+    emb = pcs[:, :2]
+    np.savez(emb_dir / "pca_d2_s0.npz", emb_train=emb[split == 0], emb_val=emb[split == 1],
+             emb_test=emb[split == 2])
+    (res_dir / "pca_d2_s0.json").write_text(json.dumps({"method": "pca", "d": 2, "seed": 0}))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    common = ["scripts/run_metrics.py", "--set", "full", "--data-dir", str(data_dir),
+              "--emb-dir", str(emb_dir), "--results-dir", str(res_dir)]
+    subprocess.run([sys.executable, *common], cwd=root, check=True, capture_output=True)
+    out = res_dir / "metrics" / "pca_d2_s0.json"
+    before = json.loads(out.read_text())["metrics"]
+    subprocess.run([sys.executable, *common, "--include-test"], cwd=root, check=True, capture_output=True)
+    after = json.loads(out.read_text())["metrics"]
+    assert set(after) == {"train", "val", "test"}
+    assert after["train"] == before["train"] and after["val"] == before["val"]

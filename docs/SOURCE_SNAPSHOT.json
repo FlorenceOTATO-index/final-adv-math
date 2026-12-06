@@ -1,0 +1,138 @@
+{
+  "source_commit": "06cf94833a30faba0323841acdd3307674df5b1b",
+  "source_tree": "a69e5111f08c0bdffedca15a06b9e8ce50aa888e",
+  "repository": "FlorenceOTATO-index/final-adv-math",
+  "source_files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "96e5e0c4277a4a2758ca67b35866af5b1b9ddecf",
+      "sha256": "5b3e05fa681915e9c7185f4fc05d986dcfdb2431adfc063dd5c71a9e5bd81406"
+    },
+    {
+      "path": "autoencoder.py",
+      "git_blob_sha": "c58bd0d958be332242352f0590ac640e6a5fdc14",
+      "sha256": "b08647b61178282972a072480f300c0589377d98c4e6f4c07d4e51c46dad5c1d"
+    },
+    {
+      "path": "config.py",
+      "git_blob_sha": "da8f638e68864cebb5c6a7d4594236e44ca6c482",
+      "sha256": "aa8279db7b6d98351e5fc16b5dd73cd8b3414b4e9f0fff3c936f46fd09a7d1e2"
+    },
+    {
+      "path": "data.py",
+      "git_blob_sha": "f6d532270613ba00d5e2ae8a22055e48fa4b9b71",
+      "sha256": "a81d8807693b3c44045d15ca92cda1d955f3a894503b55af1e7941bf2a2362e9"
+    },
+    {
+      "path": "docs/AUTOENCODER_HANDOFF.md",
+      "git_blob_sha": "fb551033991c120dd52d858ad25e0d9b3a4fb922",
+      "sha256": "be6ea885bef6434ba24bb3ab807bc233ee30921433dadecc3782d01f0e645ef3"
+    },
+    {
+      "path": "docs/DEV5K_VERIFICATION.md",
+      "git_blob_sha": "937c6033cd8dc9a8a9667596cdfaab66d197ec32",
+      "sha256": "db4b8c1dfbbaaeece51962362657dcf692073c1680f6eb7cc3f544af19adee1e"
+    },
+    {
+      "path": "docs/METHODS_SLIDES.md",
+      "git_blob_sha": "5d219c2fdcb3d2fed8e8c5a5d356893e3b928aeb",
+      "sha256": "d023928eecd9e91af99acb55ee88986b14f118960b95af1f374900f7bd4bc396"
+    },
+    {
+      "path": "metrics.py",
+      "git_blob_sha": "a45f0b2015779f1a4824c7f497fd2b2af40dff31",
+      "sha256": "3864c3457c136b184681dd01836056b0dd31a4a43cd2c6b932e44b21263b56c3"
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob_sha": "9eaadac9cd88c400c6a74b885dd8974c9eaefdca",
+      "sha256": "215eac144c3d0929e5b1f75ef713f7b1e793e99926532fd985fbbfccc18af10b"
+    },
+    {
+      "path": "results/generalization_test.csv",
+      "git_blob_sha": "d9e838e48245a72e3ac1438029142ee02473ed20",
+      "sha256": "97e36f66314633c3a03be37f78f033ff53f0cd6d066c6120f9826cdf67441e08"
+    },
+    {
+      "path": "results/robustness_reference_val.csv",
+      "git_blob_sha": "cdd202b461890075d267cafc7c10be7150344baf",
+      "sha256": "4b01d0f5897fb77ef576ef0c1077f7cd219e45e6b762236d92623960c29a145a"
+    },
+    {
+      "path": "results/summary_test.csv",
+      "git_blob_sha": "b8f3d1775851b2d1168521535cafcfdf56f37394",
+      "sha256": "fff19ae56f4a5de48bfd4a80141fc55e8be142a1bf485ad030e95f3a182fa177"
+    },
+    {
+      "path": "results/summary_val.csv",
+      "git_blob_sha": "42be616b5d6b5f2abdc9ecffc574c4bf1c2684f2",
+      "sha256": "8d3e5e2e66bc8085d7890924c178b316671d4b9e26bcc267c2b3b2a65b698a4c"
+    },
+    {
+      "path": "results/summary_val_search_full.csv",
+      "git_blob_sha": "1e67c13f3f26a9399397672ccad4e538e6375160",
+      "sha256": "af58e1fd3f01174d5b98c17b4e0a1ed3d877c6d435cf0cee4b86bd57d263c6a8"
+    },
+    {
+      "path": "scripts/check_reference_space.py",
+      "git_blob_sha": "119fefdc69a66ebfccd335c0ef2ed93d95bcab23",
+      "sha256": "2d6850d04125275a87dd0e0d1a61d7914c32ab732008845e2b5a7f8544b13732"
+    },
+    {
+      "path": "scripts/generalization_table.py",
+      "git_blob_sha": "9a5423a92208d5657907d580510e60b3d9259b40",
+      "sha256": "8113c53f2361a000ccc137238a4b77e24477e425e4e600e033b0abc89b29fb83"
+    },
+    {
+      "path": "scripts/make_results_table.py",
+      "git_blob_sha": "4de149da39410855796d53c9d99da5502602a15d",
+      "sha256": "a5d822e8f47a61cafd124bf41e559f285ea7caa6dddde2d21e64b4f2fdf5ca5b"
+    },
+    {
+      "path": "scripts/plot_style.py",
+      "git_blob_sha": "3e3434d1ee9a199940c36dbaacf9932ebc753623",
+      "sha256": "ef2a63f3135a87c423a54f641190050e75a066ba7f7a5f80b611c26da049cdff"
+    },
+    {
+      "path": "scripts/prepare_data.py",
+      "git_blob_sha": "1fcbde5000856488d884678e0858ab7697cfd76a",
+      "sha256": "adbfaf61d46655b6340228f9d2cb74f835045a273419529656310421133fb2b2"
+    },
+    {
+      "path": "scripts/run_autoencoder.py",
+      "git_blob_sha": "640abf8093b5b2f95f92f7e22c2567a7141cfd81",
+      "sha256": "ae0cf27c2b90c2a5063ce29e46f84edb183e7a9d9e50fd0ad2b51b499b3ce2b2"
+    },
+    {
+      "path": "scripts/run_baselines.py",
+      "git_blob_sha": "1ccd070fd8801a904e42216684c3edfeae9fcb9a",
+      "sha256": "639036d7d8304abea029e0733b2ba92c6f45cc3f1364b75cc1a7f6ba1587d4b4"
+    },
+    {
+      "path": "scripts/run_metrics.py",
+      "git_blob_sha": "0300445b11b95ab4bb068ab54155813ed58bdcb6",
+      "sha256": "b349779d872a26791289103afc125cd4d01b2b5433b9f332ab3624e1612b02a5"
+    },
+    {
+      "path": "scripts/run_pacmap.py",
+      "git_blob_sha": "a4f412d660fcbec9c534eaae5b666356d14c5b76",
+      "sha256": "b4cd6b16ee969c438d89b731bd148ed71771f585eab7c6e3f859a4c0fa029888"
+    },
+    {
+      "path": "scripts/run_parametric_umap.py",
+      "git_blob_sha": "e2eff0eb2d39d28fd0677eade7fbb2c01aa0cd8c",
+      "sha256": "b8709678bd95272c93e2bbf98f104a388f50cd7e6f784c7093b70fb6914bbf52"
+    },
+    {
+      "path": "tests/test_autoencoder.py",
+      "git_blob_sha": "3f55ecc67291c9f62a3588d64f786d3b83b284b3",
+      "sha256": "c97b1c10dc6781571f68fefbd2b7a20137fd9a507f79bca5d9eb40fdd560c2f9"
+    },
+    {
+      "path": "tests/test_metrics.py",
+      "git_blob_sha": "6b847c2602cf7a6ad17f13701e4cb3e8b6cb7023",
+      "sha256": "b8d27f0f7bfcb393a5b181b85eb4768e7bb13e3b772ac68296f5136afc469426"
+    }
+  ],
+  "scope": "Pinned input sources; generated analysis and reviewed documents are separate additions."
+}

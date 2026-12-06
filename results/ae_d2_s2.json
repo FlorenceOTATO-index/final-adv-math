@@ -1,0 +1,1035 @@
+{
+  "method": "ae",
+  "dataset": "full",
+  "d": 2,
+  "seed": 2,
+  "input": "2,000 scaled HVGs; local/global reference: 50 PCs",
+  "config": {
+    "latent_dim": 2,
+    "hidden_dims": [
+      512,
+      128
+    ],
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "max_epochs": 200,
+    "patience": 20,
+    "n_neighbors": 15,
+    "negatives_per_positive": 5,
+    "lambda_local": 0.0,
+    "lambda_global": 0.0,
+    "seed": 2,
+    "device": "cuda",
+    "epsilon": 1e-06
+  },
+  "phase": "explicit_weights",
+  "run_signature": {
+    "dataset": "full",
+    "method": "ae",
+    "config": {
+      "latent_dim": 2,
+      "hidden_dims": [
+        512,
+        128
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 512,
+      "max_epochs": 200,
+      "patience": 20,
+      "n_neighbors": 15,
+      "negatives_per_positive": 5,
+      "lambda_local": 0.0,
+      "lambda_global": 0.0,
+      "seed": 2,
+      "device": "cuda",
+      "epsilon": 1e-06
+    },
+    "data_sha256": {
+      "full.npz": "532fac0451f4b5ae269d572bc2a464512d28389c871bac4c531778f9e2f4fc5c",
+      "meta.json": "c22f2da8acb58c461acecc75f33f6c074ea285363b04d2e11e784bf3e9b1176a"
+    },
+    "source_sha256": {
+      "autoencoder.py": "80553f9f655a57292bfba11507697c3861647dd88a2e11049d51e80fd5fa843a",
+      "config.py": "c5c4c4865205bf50f1f46a9ee3bb45e85e01ae92736cb5da41a5c5d444fcb50a",
+      "data.py": "d10dbb251034e1ec4241dbd60513341441d9dafe701538aa673202fa03f86f41",
+      "scripts/run_autoencoder.py": "75e643a53d7915108b031ed6f64623d844669d0b572a854237a74d709509e233"
+    },
+    "test_exported": true,
+    "threads": 4,
+    "phase": "explicit_weights"
+  },
+  "git_commit": "e919e632121dcdff5aff020f378dc1c54ad53607",
+  "git_dirty": false,
+  "machine": "Windows-10-10.0.26200-SP0 | AMD64 | NVIDIA GeForce RTX 4070",
+  "torch_version": "2.11.0+cu128",
+  "numpy_version": "2.4.6",
+  "cpu_threads": 4,
+  "n_train": 49346,
+  "n_val": 5483,
+  "n_test": 13708,
+  "test_exported": true,
+  "fit_time_s": 12.831387999999606,
+  "embed_train_time_s": 0.07337120000011055,
+  "embed_val_time_s": 0.008923999999751686,
+  "embed_test_time_s": 0.020177099999273196,
+  "embed_val_test_time_s": 0.029101099999024882,
+  "best_epoch": 42,
+  "epochs_run": 62,
+  "initial_validation": {
+    "reconstruction": 0.325336575836677,
+    "local": 0.0,
+    "global": 0.0,
+    "total": 0.325336575836677
+  },
+  "best_validation": {
+    "reconstruction": 0.2705020931173628,
+    "local": 0.0,
+    "global": 0.0,
+    "total": 0.2705020931173628
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "validation": {
+        "reconstruction": 0.325336575836677,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.325336575836677
+      }
+    },
+    {
+      "epoch": 1,
+      "train": {
+        "reconstruction": 0.29377315292673223,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.29377315292673223
+      },
+      "validation": {
+        "reconstruction": 0.28097708969770196,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.28097708969770196
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "reconstruction": 0.2815941780719827,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2815941780719827
+      },
+      "validation": {
+        "reconstruction": 0.277337819738282,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.277337819738282
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "reconstruction": 0.27925636950926036,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27925636950926036
+      },
+      "validation": {
+        "reconstruction": 0.27625189506200987,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27625189506200987
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "reconstruction": 0.2783371759918683,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2783371759918683
+      },
+      "validation": {
+        "reconstruction": 0.27588784367590735,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27588784367590735
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "reconstruction": 0.2776196891678915,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2776196891678915
+      },
+      "validation": {
+        "reconstruction": 0.27503110466441727,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27503110466441727
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "reconstruction": 0.2769693247788205,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2769693247788205
+      },
+      "validation": {
+        "reconstruction": 0.27449221172259713,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27449221172259713
+      }
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "reconstruction": 0.27635737357941437,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27635737357941437
+      },
+      "validation": {
+        "reconstruction": 0.2738497928255517,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2738497928255517
+      }
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "reconstruction": 0.27571270897116634,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27571270897116634
+      },
+      "validation": {
+        "reconstruction": 0.2735379967057268,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2735379967057268
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "reconstruction": 0.2752607101009473,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2752607101009473
+      },
+      "validation": {
+        "reconstruction": 0.27301225378442456,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27301225378442456
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "reconstruction": 0.2748984879644719,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2748984879644719
+      },
+      "validation": {
+        "reconstruction": 0.27273712782691956,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27273712782691956
+      }
+    },
+    {
+      "epoch": 11,
+      "train": {
+        "reconstruction": 0.2745456969156286,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2745456969156286
+      },
+      "validation": {
+        "reconstruction": 0.27259302617180375,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27259302617180375
+      }
+    },
+    {
+      "epoch": 12,
+      "train": {
+        "reconstruction": 0.2743234002188676,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2743234002188676
+      },
+      "validation": {
+        "reconstruction": 0.2723791534629765,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2723791534629765
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "reconstruction": 0.2740464819662331,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2740464819662331
+      },
+      "validation": {
+        "reconstruction": 0.2727971314745577,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2727971314745577
+      }
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "reconstruction": 0.27380686824672423,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27380686824672423
+      },
+      "validation": {
+        "reconstruction": 0.2721378579244939,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2721378579244939
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "reconstruction": 0.27352792092737543,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27352792092737543
+      },
+      "validation": {
+        "reconstruction": 0.27202376094291447,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27202376094291447
+      }
+    },
+    {
+      "epoch": 16,
+      "train": {
+        "reconstruction": 0.2733218237236477,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2733218237236477
+      },
+      "validation": {
+        "reconstruction": 0.27185472853592924,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27185472853592924
+      }
+    },
+    {
+      "epoch": 17,
+      "train": {
+        "reconstruction": 0.27309308612331673,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27309308612331673
+      },
+      "validation": {
+        "reconstruction": 0.2717933199776582,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2717933199776582
+      }
+    },
+    {
+      "epoch": 18,
+      "train": {
+        "reconstruction": 0.2729081738907348,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2729081738907348
+      },
+      "validation": {
+        "reconstruction": 0.27186385475560826,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27186385475560826
+      }
+    },
+    {
+      "epoch": 19,
+      "train": {
+        "reconstruction": 0.2727445500055382,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2727445500055382
+      },
+      "validation": {
+        "reconstruction": 0.27162653884734633,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27162653884734633
+      }
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "reconstruction": 0.2725355412732679,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2725355412732679
+      },
+      "validation": {
+        "reconstruction": 0.27154347101267556,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27154347101267556
+      }
+    },
+    {
+      "epoch": 21,
+      "train": {
+        "reconstruction": 0.2723063115571512,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2723063115571512
+      },
+      "validation": {
+        "reconstruction": 0.2714528172305307,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2714528172305307
+      }
+    },
+    {
+      "epoch": 22,
+      "train": {
+        "reconstruction": 0.27212883584530184,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27212883584530184
+      },
+      "validation": {
+        "reconstruction": 0.2713884364171074,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2713884364171074
+      }
+    },
+    {
+      "epoch": 23,
+      "train": {
+        "reconstruction": 0.27194623171217813,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27194623171217813
+      },
+      "validation": {
+        "reconstruction": 0.27130798889750135,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27130798889750135
+      }
+    },
+    {
+      "epoch": 24,
+      "train": {
+        "reconstruction": 0.27188720198540145,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27188720198540145
+      },
+      "validation": {
+        "reconstruction": 0.27128917506383365,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27128917506383365
+      }
+    },
+    {
+      "epoch": 25,
+      "train": {
+        "reconstruction": 0.27187027452356627,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27187027452356627
+      },
+      "validation": {
+        "reconstruction": 0.27147648270791536,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27147648270791536
+      }
+    },
+    {
+      "epoch": 26,
+      "train": {
+        "reconstruction": 0.27169566515663884,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27169566515663884
+      },
+      "validation": {
+        "reconstruction": 0.27131930370007296,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27131930370007296
+      }
+    },
+    {
+      "epoch": 27,
+      "train": {
+        "reconstruction": 0.271365548071117,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.271365548071117
+      },
+      "validation": {
+        "reconstruction": 0.2712122113236367,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2712122113236367
+      }
+    },
+    {
+      "epoch": 28,
+      "train": {
+        "reconstruction": 0.27116938749169645,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27116938749169645
+      },
+      "validation": {
+        "reconstruction": 0.27103149080111255,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27103149080111255
+      }
+    },
+    {
+      "epoch": 29,
+      "train": {
+        "reconstruction": 0.270923251672901,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.270923251672901
+      },
+      "validation": {
+        "reconstruction": 0.2709589840187853,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2709589840187853
+      }
+    },
+    {
+      "epoch": 30,
+      "train": {
+        "reconstruction": 0.2707493803232301,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2707493803232301
+      },
+      "validation": {
+        "reconstruction": 0.2710548428095933,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2710548428095933
+      }
+    },
+    {
+      "epoch": 31,
+      "train": {
+        "reconstruction": 0.27066397781076956,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27066397781076956
+      },
+      "validation": {
+        "reconstruction": 0.2709823574001459,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2709823574001459
+      }
+    },
+    {
+      "epoch": 32,
+      "train": {
+        "reconstruction": 0.27058409716386944,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27058409716386944
+      },
+      "validation": {
+        "reconstruction": 0.27084064950756886,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27084064950756886
+      }
+    },
+    {
+      "epoch": 33,
+      "train": {
+        "reconstruction": 0.27036357222260293,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27036357222260293
+      },
+      "validation": {
+        "reconstruction": 0.2708840877484954,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2708840877484954
+      }
+    },
+    {
+      "epoch": 34,
+      "train": {
+        "reconstruction": 0.27019102420209895,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27019102420209895
+      },
+      "validation": {
+        "reconstruction": 0.2708337973623017,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2708337973623017
+      }
+    },
+    {
+      "epoch": 35,
+      "train": {
+        "reconstruction": 0.2700305773812023,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2700305773812023
+      },
+      "validation": {
+        "reconstruction": 0.27068716373335766,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27068716373335766
+      }
+    },
+    {
+      "epoch": 36,
+      "train": {
+        "reconstruction": 0.2698945912926168,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2698945912926168
+      },
+      "validation": {
+        "reconstruction": 0.2707064591692504,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2707064591692504
+      }
+    },
+    {
+      "epoch": 37,
+      "train": {
+        "reconstruction": 0.26977574978568375,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26977574978568375
+      },
+      "validation": {
+        "reconstruction": 0.270846871865311,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.270846871865311
+      }
+    },
+    {
+      "epoch": 38,
+      "train": {
+        "reconstruction": 0.2696563573917658,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2696563573917658
+      },
+      "validation": {
+        "reconstruction": 0.2708572320125843,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2708572320125843
+      }
+    },
+    {
+      "epoch": 39,
+      "train": {
+        "reconstruction": 0.26974535144523376,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26974535144523376
+      },
+      "validation": {
+        "reconstruction": 0.27065005043999635,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27065005043999635
+      }
+    },
+    {
+      "epoch": 40,
+      "train": {
+        "reconstruction": 0.26948205663644464,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26948205663644464
+      },
+      "validation": {
+        "reconstruction": 0.27068453059456504,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27068453059456504
+      }
+    },
+    {
+      "epoch": 41,
+      "train": {
+        "reconstruction": 0.2693955593666597,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2693955593666597
+      },
+      "validation": {
+        "reconstruction": 0.2705686397159402,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2705686397159402
+      }
+    },
+    {
+      "epoch": 42,
+      "train": {
+        "reconstruction": 0.26920431207205514,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26920431207205514
+      },
+      "validation": {
+        "reconstruction": 0.2705020931173628,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2705020931173628
+      }
+    },
+    {
+      "epoch": 43,
+      "train": {
+        "reconstruction": 0.26906927761524047,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26906927761524047
+      },
+      "validation": {
+        "reconstruction": 0.27067534168110524,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27067534168110524
+      }
+    },
+    {
+      "epoch": 44,
+      "train": {
+        "reconstruction": 0.269021945993935,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.269021945993935
+      },
+      "validation": {
+        "reconstruction": 0.27066441016551157,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27066441016551157
+      }
+    },
+    {
+      "epoch": 45,
+      "train": {
+        "reconstruction": 0.26888908340446527,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26888908340446527
+      },
+      "validation": {
+        "reconstruction": 0.2706187961654204,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2706187961654204
+      }
+    },
+    {
+      "epoch": 46,
+      "train": {
+        "reconstruction": 0.26879998153273443,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26879998153273443
+      },
+      "validation": {
+        "reconstruction": 0.2707226925838957,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2707226925838957
+      }
+    },
+    {
+      "epoch": 47,
+      "train": {
+        "reconstruction": 0.26869175347071844,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26869175347071844
+      },
+      "validation": {
+        "reconstruction": 0.27070268329381725,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27070268329381725
+      }
+    },
+    {
+      "epoch": 48,
+      "train": {
+        "reconstruction": 0.2686559936927125,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2686559936927125
+      },
+      "validation": {
+        "reconstruction": 0.27063808305216125,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27063808305216125
+      }
+    },
+    {
+      "epoch": 49,
+      "train": {
+        "reconstruction": 0.26858965642332033,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26858965642332033
+      },
+      "validation": {
+        "reconstruction": 0.27073884478159765,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27073884478159765
+      }
+    },
+    {
+      "epoch": 50,
+      "train": {
+        "reconstruction": 0.26854833090730024,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26854833090730024
+      },
+      "validation": {
+        "reconstruction": 0.27062421205316434,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27062421205316434
+      }
+    },
+    {
+      "epoch": 51,
+      "train": {
+        "reconstruction": 0.26843540605520133,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26843540605520133
+      },
+      "validation": {
+        "reconstruction": 0.2708148339184753,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2708148339184753
+      }
+    },
+    {
+      "epoch": 52,
+      "train": {
+        "reconstruction": 0.2685786337693133,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2685786337693133
+      },
+      "validation": {
+        "reconstruction": 0.27059945370919203,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27059945370919203
+      }
+    },
+    {
+      "epoch": 53,
+      "train": {
+        "reconstruction": 0.26836339184743424,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26836339184743424
+      },
+      "validation": {
+        "reconstruction": 0.27063496261170894,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27063496261170894
+      }
+    },
+    {
+      "epoch": 54,
+      "train": {
+        "reconstruction": 0.268335953438784,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.268335953438784
+      },
+      "validation": {
+        "reconstruction": 0.27071285108517235,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27071285108517235
+      }
+    },
+    {
+      "epoch": 55,
+      "train": {
+        "reconstruction": 0.2682016445929658,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2682016445929658
+      },
+      "validation": {
+        "reconstruction": 0.2706107357400146,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2706107357400146
+      }
+    },
+    {
+      "epoch": 56,
+      "train": {
+        "reconstruction": 0.2681890133811653,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2681890133811653
+      },
+      "validation": {
+        "reconstruction": 0.2710165112620828,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2710165112620828
+      }
+    },
+    {
+      "epoch": 57,
+      "train": {
+        "reconstruction": 0.26842366188616,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26842366188616
+      },
+      "validation": {
+        "reconstruction": 0.27061150801340506,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27061150801340506
+      }
+    },
+    {
+      "epoch": 58,
+      "train": {
+        "reconstruction": 0.26797279863746387,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26797279863746387
+      },
+      "validation": {
+        "reconstruction": 0.2705928537639066,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2705928537639066
+      }
+    },
+    {
+      "epoch": 59,
+      "train": {
+        "reconstruction": 0.26778919650883803,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26778919650883803
+      },
+      "validation": {
+        "reconstruction": 0.27073459300337405,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27073459300337405
+      }
+    },
+    {
+      "epoch": 60,
+      "train": {
+        "reconstruction": 0.2677932478055972,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2677932478055972
+      },
+      "validation": {
+        "reconstruction": 0.27071681361708916,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.27071681361708916
+      }
+    },
+    {
+      "epoch": 61,
+      "train": {
+        "reconstruction": 0.26767109426812197,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26767109426812197
+      },
+      "validation": {
+        "reconstruction": 0.2708150633207186,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2708150633207186
+      }
+    },
+    {
+      "epoch": 62,
+      "train": {
+        "reconstruction": 0.26760769833986187,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.26760769833986187
+      },
+      "validation": {
+        "reconstruction": 0.2707954529910633,
+        "local": 0.0,
+        "global": 0.0,
+        "total": 0.2707954529910633
+      }
+    }
+  ],
+  "parameter_count": 2182866,
+  "embedding_file": "ae_d2_s2.npz",
+  "model_file": "ae_d2_s2.pt",
+  "selection_note": "No cross-weight winner selected. Use the team's validation metrics; weighted losses from different weights are not comparable."
+}

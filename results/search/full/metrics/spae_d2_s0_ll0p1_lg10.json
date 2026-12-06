@@ -1,0 +1,28 @@
+{
+  "method": "spae",
+  "d": 2,
+  "seed": 0,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.031490000000000004,
+      "trustworthiness": 0.8330023105814012,
+      "distance_spearman": 0.8761485395074152,
+      "triplet_accuracy": 0.7993217694015965,
+      "celltype_accuracy": 0.65,
+      "metrics_time_s": 2.94
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.046142622651832936,
+      "trustworthiness": 0.8322572667348327,
+      "distance_spearman": 0.8747690267722562,
+      "triplet_accuracy": 0.7943466079647789,
+      "celltype_accuracy": 0.6503738829108152,
+      "metrics_time_s": 0.99
+    }
+  },
+  "run_record": "spae_d2_s0_ll0p1_lg10.json"
+}

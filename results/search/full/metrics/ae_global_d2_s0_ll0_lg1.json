@@ -1,0 +1,28 @@
+{
+  "method": "ae_global",
+  "d": 2,
+  "seed": 0,
+  "dataset": "full",
+  "original_space": "50 PCs",
+  "metrics": {
+    "train": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.032740000000000005,
+      "trustworthiness": 0.8330396043867996,
+      "distance_spearman": 0.8715140710502133,
+      "triplet_accuracy": 0.7944301062361203,
+      "celltype_accuracy": 0.6603,
+      "metrics_time_s": 2.94
+    },
+    "val": {
+      "n_eval_cells": 5483,
+      "knn_preservation": 0.04825825278132409,
+      "trustworthiness": 0.833271600351621,
+      "distance_spearman": 0.8697264306838585,
+      "triplet_accuracy": 0.7915249149489694,
+      "celltype_accuracy": 0.6549334306036841,
+      "metrics_time_s": 1.01
+    }
+  },
+  "run_record": "ae_global_d2_s0_ll0_lg1.json"
+}

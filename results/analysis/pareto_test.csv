@@ -1,0 +1,17 @@
+split,d,method,trustworthiness,distance_spearman,is_frontier,dominated_by
+test,2,ae,0.8511,0.7209,False,ae_global;pacmap;pumap;umap
+test,2,ae_global,0.8533,0.8653,True,
+test,2,ae_local,0.8488,0.7174,False,ae;ae_global;pacmap;pumap;umap
+test,2,pacmap,0.8772,0.8075,True,
+test,2,pca,0.789,0.9007,True,
+test,2,pumap,0.8673,0.7978,False,pacmap
+test,2,spae,0.8368,0.8797,True,
+test,2,tsne,0.9067,0.5922,True,
+test,2,umap,0.8889,0.7918,True,
+test,10,ae,0.9177,0.8858,False,ae_global;spae
+test,10,ae_global,0.9365,0.9434,False,spae
+test,10,ae_local,0.9435,0.8116,False,spae
+test,10,pacmap,0.924,0.8276,False,ae_global;spae
+test,10,pca,0.8883,0.9536,False,spae
+test,10,spae,0.9531,0.9615,True,
+test,10,umap,0.941,0.8269,False,spae

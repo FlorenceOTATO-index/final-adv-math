@@ -1,0 +1,9 @@
+split,d,seed,metric,reference,pca,spae,delta_spae_minus_pca
+validation,2,0,distance_spearman,pcs,0.8957,0.8748,-0.0209
+validation,2,0,distance_spearman,genes,0.7756,0.7388,-0.0368
+validation,2,0,triplet_accuracy,pcs,0.7826,0.7943,0.0117
+validation,2,0,triplet_accuracy,genes,0.6706,0.6848,0.0142
+validation,10,0,distance_spearman,pcs,0.9475,0.9604,0.0129
+validation,10,0,distance_spearman,genes,0.8255,0.833,0.0075
+validation,10,0,triplet_accuracy,pcs,0.8453,0.8605,0.0152
+validation,10,0,triplet_accuracy,genes,0.7065,0.7326,0.0261

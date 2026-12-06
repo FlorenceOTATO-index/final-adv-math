@@ -1,0 +1,6 @@
+split,d,metric,spae_mean,spae_sd,spae_n_seeds,best_baseline,baseline_mean,baseline_sd,baseline_n_seeds,delta_mean,tested_baselines,spae_lambda_local,spae_lambda_global,best_other_any,other_any_mean,other_any_sd,other_any_n_seeds,other_any_lambda_local,other_any_lambda_global,delta_vs_best_other_any
+test,10,knn_preservation,0.1729,0.0038,5,umap,0.122,0.0008,5,0.0509,pacmap;pca;umap,0.1,10.0,ae_local,0.1348,0.0027,5,0.1,0.0,0.0381
+test,10,trustworthiness,0.9531,0.0014,5,umap,0.941,0.0003,5,0.0121,pacmap;pca;umap,0.1,10.0,ae_local,0.9435,0.0016,5,0.1,0.0,0.0096
+test,10,distance_spearman,0.9615,0.0011,5,pca,0.9536,,1,0.0079,pacmap;pca;umap,0.1,10.0,pca,0.9536,,1,,,0.0079
+test,10,triplet_accuracy,0.8611,0.0013,5,pca,0.851,,1,0.0101,pacmap;pca;umap,0.1,10.0,pca,0.851,,1,,,0.0101
+test,10,celltype_accuracy,0.688,0.0021,5,pca,0.6999,,1,-0.0119,pacmap;pca;umap,0.1,10.0,pca,0.6999,,1,,,-0.0119

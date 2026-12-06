@@ -92,14 +92,35 @@ def summarise(data, metrics):
     return rows
 
 
-def place_labels(ax, fig, rows, x, y):
-    """Greedy label placement: for each point try 8 offsets and keep the one whose text box
-    overlaps the fewest points, error bars and already placed labels."""
+def _segments(rows, x, y, means):
+    """Error bars (weight 1) and thin ablation lines (weight 0.5) as
+    (x0, y0, x1, y1, weight) in data coordinates."""
+    segs = []
+    for _, _, s in rows:
+        (mx, sx), (my, sy) = s[x], s[y]
+        if sx:
+            segs.append((mx - sx, my, mx + sx, my, 1.0))
+        if sy:
+            segs.append((mx, my - sy, mx, my + sy, 1.0))
+    for path in ABLATION_PATHS:
+        for a, b in zip(path, path[1:]):
+            if a in means and b in means:
+                segs.append((*means[a], *means[b], 0.5))
+    return segs
+
+
+def place_labels(ax, fig, rows, x, y, segs=()):
+    """Greedy label placement: for each point try several offsets and keep the one whose text
+    box overlaps the fewest markers, already placed labels, error bars and ablation lines."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     pts = ax.transData.transform([(s[x][0], s[y][0]) for _, _, s in rows])
+    # each error bar / line sampled as points in display coordinates
+    seg_pts = [(ax.transData.transform(np.linspace((x0, y0), (x1, y1), 40)), w)
+               for x0, y0, x1, y1, w in segs]
     point_r = 7  # px: keep labels this far from any marker
-    offsets = [(10, 8), (10, -8), (-10, 8), (-10, -8), (0, 14), (0, -14), (14, 0), (-14, 0)]
+    offsets = [(10, 8), (10, -8), (-10, 8), (-10, -8), (0, 14), (0, -14), (14, 0), (-14, 0),
+               (18, 14), (18, -14), (-18, 14), (-18, -14), (0, 22), (0, -22)]
     align = {1: "left", -1: "right", 0: "center"}
     placed = []
     axbox = ax.get_window_extent(renderer)
@@ -111,9 +132,12 @@ def place_labels(ax, fig, rows, x, y):
                             ha=align[int(np.sign(dx))],
                             va="bottom" if dy > 0 else "top" if dy < 0 else "center")
             bb = t.get_window_extent(renderer).expanded(1.05, 1.15)
-            cost = sum(bb.x0 - point_r < px < bb.x1 + point_r and bb.y0 - point_r < py < bb.y1 + point_r
-                       for px, py in pts)
+            cost = 3 * sum(bb.x0 - point_r < px < bb.x1 + point_r and
+                           bb.y0 - point_r < py < bb.y1 + point_r for px, py in pts)
             cost += sum(bb.overlaps(o) for o in placed) * 2
+            cost += sum(w for sp, w in seg_pts
+                        if ((sp[:, 0] > bb.x0) & (sp[:, 0] < bb.x1) &
+                            (sp[:, 1] > bb.y0) & (sp[:, 1] < bb.y1)).any())
             # ambiguity: the label's nearest marker must be its own point
             cx = min(max(pts[i][0], bb.x0), bb.x1)
             cy = min(max(pts[i][1], bb.y0), bb.y1)
@@ -185,7 +209,7 @@ def main():
     ax.grid(alpha=0.25, lw=0.6)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    place_labels(ax, fig, rows, args.x, args.y)
+    place_labels(ax, fig, rows, args.x, args.y, _segments(rows, args.x, args.y, means))
 
     os.makedirs(args.fig_dir, exist_ok=True)
     stem = os.path.join(args.fig_dir, f"tradeoff_d{args.d}_{args.split}_{args.x}_vs_{args.y}")

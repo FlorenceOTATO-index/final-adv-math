@@ -237,9 +237,8 @@ On 10,000 cells one evaluation takes about 4 s and peaks around 2.5 GB of RAM.
 
 All figure scripts save to `config.FIG_DIR` (the `figures/` folder on Drive) and take names
 and colors from `scripts/plot_style.py`. Add `--pdf` to any of them for a PDF copy.
-`plot_tradeoff.py` and `plot_embeddings.py` show the validation split by default (`--split`,
-default `val`); use `--split test` only for the final pass. `plot_generalization.py` always
-compares train with val.
+All three show the validation split by default (`--split`, default `val`); use `--split test`
+only for the final pass.
 
 `scripts/plot_tradeoff.py`: local vs global structure, one point per method (mean ± SD over
 seeds), with gray lines along the autoencoder ablation once those runs are scored.
@@ -250,13 +249,17 @@ seeds), with gray lines along the autoencoder ablation once those runs are score
     # -> tradeoff_d{d}_{split}_{x}_vs_{y}.png
 
 `scripts/plot_generalization.py`: change in trustworthiness and distance correlation from
-training to validation cells per method (mean ± SD over seeds; closer to 0 = generalizes
-better). Caveat: train is currently scored on a 10,000-cell sample and val on all 5,483 cells,
-and these metrics depend somewhat on the number of cells scored, so part of each gap may come
-from sample size; the comparison between methods is still fair.
+training cells to validation cells (default) or test cells (`--split test`) per method
+(mean ± SD over seeds; closer to 0 = generalizes better). The test numbers match the
+`*_change` columns of `results/generalization_test.csv`. Caveat for the val version only:
+train is scored on a 10,000-cell sample and val on all 5,483 cells, and these metrics depend
+somewhat on the number of cells scored, so part of each val gap may come from sample size (the
+comparison between methods is still fair). Train and test are both scored on 10,000-cell
+samples, so the test version does not have this caveat.
 
-    python scripts/plot_generalization.py                                    # d=2
-    # -> generalization_d{d}_val.png
+    python scripts/plot_generalization.py                                    # d=2, val
+    python scripts/plot_generalization.py --split test                       # final pass
+    # -> generalization_d{d}_{split}.png
 
 `scripts/plot_embeddings.py`: 2-D embedding of training cells next to validation cells
 (default) or test cells (`--split test`), with one fixed color per cell type across all
@@ -266,3 +269,12 @@ pass) fall back to validation cells.
     python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap                # seed 0, val
     python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap --split test   # final pass
     # -> {method}_d2_s{seed}_{split}.png
+
+**Final figures** (held-out test cells; all in `figures/` on Drive as .png and .pdf):
+
+    python scripts/plot_tradeoff.py --split test --d 2 --pdf
+    python scripts/plot_tradeoff.py --split test --d 10 --pdf
+    python scripts/plot_tradeoff.py --split test --d 2 --x knn_preservation --y triplet_accuracy --pdf
+    python scripts/plot_generalization.py --split test --d 2 --pdf
+    python scripts/plot_generalization.py --split test --d 10 --pdf
+    python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap,ae,ae_local,ae_global,spae --split test --pdf

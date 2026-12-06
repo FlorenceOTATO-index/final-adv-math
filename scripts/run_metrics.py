@@ -15,6 +15,7 @@ Run from the repo root:
     python scripts/run_metrics.py --set full                  # all runs, train + val
     python scripts/run_metrics.py --set full --method pacmap  # one method
     python scripts/run_metrics.py --set full --include-test   # final table only
+    python scripts/run_metrics.py --set full --subdir search/full   # Melody's weight-search runs
 """
 import argparse
 import glob
@@ -73,14 +74,16 @@ def main():
     ap.add_argument("--emb-dir", default=config.EMB_DIR)
     ap.add_argument("--results-dir", default=os.path.join(ROOT, "results"))
     ap.add_argument("--redo", action="store_true", help="recompute finished metrics files")
+    ap.add_argument("--subdir", default="", help="run records in results/<subdir>, e.g. search/full "
+                    "for the autoencoder weight search; scores go to results/metrics/<subdir>")
     args = ap.parse_args()
 
-    out_dir = os.path.join(args.results_dir, "metrics")
+    out_dir = os.path.join(args.results_dir, "metrics", args.subdir)
     os.makedirs(out_dir, exist_ok=True)
     d = load_pcs(args.set, args.data_dir)
     suffix = "" if args.set == "full" else f"_{args.set}"
 
-    pattern = os.path.join(args.results_dir, f"{args.method or ''}*.json")
+    pattern = os.path.join(args.results_dir, args.subdir, f"{args.method or ''}*.json")
     for path in sorted(glob.glob(pattern)):
         name = os.path.splitext(os.path.basename(path))[0]
         if suffix and not name.endswith(suffix):
@@ -91,6 +94,9 @@ def main():
             record = json.load(f)
         emb_path = os.path.join(args.emb_dir, record.get("embedding_file", name + ".npz"))
         out_path = os.path.join(out_dir, name + ".json")
+        if args.include_test and record.get("test_exported") is False:
+            print(f"skip {name}: run was made without --export-test (no test embedding)", flush=True)
+            continue
         if not os.path.exists(emb_path):
             print(f"skip {name}: no embedding at {emb_path}", flush=True)
             continue
@@ -105,6 +111,8 @@ def main():
         result = {
             "method": record["method"], "d": record["d"], "seed": record["seed"],
             "dataset": args.set, "original_space": "50 PCs",
+            "lambda_local": record.get("config", {}).get("lambda_local"),
+            "lambda_global": record.get("config", {}).get("lambda_global"),
             "metrics": score_run(record, emb, d, args.include_test),
             "run_record": os.path.basename(path),
         }

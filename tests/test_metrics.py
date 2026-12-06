@@ -108,3 +108,40 @@ def test_pipeline_end_to_end_on_fake_drive(tmp_path):
                         "--results-dir", str(res_dir)], cwd=root, check=True,
                        capture_output=True, text=True)
     assert "pca" in r.stdout
+
+
+def test_weight_search_runs_are_found_and_not_averaged_together(tmp_path):
+    """Melody's grid runs live in results/search/full and differ only by loss weights."""
+    import json, subprocess, sys, os
+    rng = np.random.default_rng(1)
+    n = 300
+    split = np.repeat([0, 1, 2], [200, 50, 50])
+    y = rng.integers(0, 3, n)
+    pcs = (rng.normal(scale=8, size=(3, 50))[y] + rng.normal(size=(n, 50))).astype(np.float32)
+    data_dir, emb_dir, res_dir = tmp_path / "data", tmp_path / "emb", tmp_path / "results"
+    (emb_dir / "search" / "full").mkdir(parents=True)
+    (res_dir / "search" / "full").mkdir(parents=True)
+    data_dir.mkdir()
+    np.savez(data_dir / "full.npz", X=np.zeros((n, 5), np.float32), pcs=pcs, y=y, split=split,
+             cell_ids=np.arange(n), neighbors_train=np.zeros((200, 15), np.int32))
+    for ll, good in ((0.1, True), (10.0, False)):
+        name = f"spae_d2_s0_ll{ll:g}_lg1".replace(".", "p")
+        emb = pcs[:, :2] if good else rng.normal(size=(n, 2))
+        np.savez(emb_dir / "search" / "full" / f"{name}.npz",
+                 emb_train=emb[split == 0], emb_val=emb[split == 1])      # no emb_test in the grid
+        (res_dir / "search" / "full" / f"{name}.json").write_text(json.dumps(
+            {"method": "spae", "d": 2, "seed": 0, "test_exported": False,
+             "embedding_file": f"search/full/{name}.npz",
+             "config": {"lambda_local": ll, "lambda_global": 1.0}}))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    common = ["--data-dir", str(data_dir), "--emb-dir", str(emb_dir), "--results-dir", str(res_dir)]
+    subprocess.run([sys.executable, "scripts/run_metrics.py", "--set", "full", "--subdir", "search/full",
+                    *common], cwd=root, check=True, capture_output=True)
+    assert len(list((res_dir / "metrics" / "search" / "full").glob("*.json"))) == 2
+    r = subprocess.run([sys.executable, "scripts/make_results_table.py", "--split", "val",
+                        "--subdir", "search/full", "--results-dir", str(res_dir)],
+                       cwd=root, check=True, capture_output=True, text=True)
+    import pandas as pd
+    table = pd.read_csv(res_dir / "summary_val_search_full.csv")
+    assert len(table) == 2                                    # one row per weight setting
+    assert set(table["lambda_local"]) == {0.1, 10.0}

@@ -6,6 +6,9 @@ We compare a structure-preserving autoencoder (reconstruction + local + global l
 ablations) against PCA, t-SNE, UMAP and PaCMAP on the Zheng68k PBMC dataset, measuring local and
 global structure preservation on held-out cells.
 
+The term distance correlation below denotes Spearman rank correlation between
+sampled reference and embedded pairwise distances (`distance_spearman`).
+
 ## Setup
 
     conda create -n sc python=3.11 -y
@@ -100,7 +103,7 @@ Scores (validation only) are in `results/search/full/metrics/`, one row per tria
 already store the `search/full/` path.
 
 **Selection rule** (agreed before the scores were viewed): for each version, take the weight
-setting with the highest mean of validation trustworthiness and validation distance correlation;
+setting with the highest mean of validation trustworthiness and validation distance Spearman;
 if two settings are within 0.005, take the smaller weights. 10-D reuses the 2-D weights (no
 separate search).
 
@@ -127,7 +130,7 @@ same seed.
 Full table: `results/summary_val.csv` (mean ± SD over 5 seeds; validation cells only).
 Seed 0 of every autoencoder version reproduces its grid trial to within 5e-7.
 
-| Method | d | Trustworthiness | Distance corr. | Triplet acc. | k-NN pres. | Cell-type acc. |
+| Method | d | Trustworthiness | Distance Spearman | Triplet acc. | k-NN pres. | Cell-type acc. |
 |---|---|---|---|---|---|---|
 | t-SNE | 2 | **0.905** | 0.571 | 0.696 | **0.137** | 0.657 |
 | UMAP | 2 | 0.889 | 0.785 | 0.735 | 0.109 | 0.636 |
@@ -148,25 +151,29 @@ Seed 0 of every autoencoder version reproduces its grid trial to within 5e-7.
 
 Reading:
 - **10-D:** SP-AE is best on every metric, including both local (trustworthiness, k-NN)
-  and global (distance correlation, triplet) structure.
+  and global (distance Spearman, triplet) structure.
 - **2-D:** the autoencoders keep global structure close to PCA while keeping local
   structure far better than PCA, but stay below t-SNE/UMAP/PaCMAP on local structure.
-- **The local term alone does not help at 2-D** (AE + local ≈ plain AE on trustworthiness,
-  at every weight in the grid). At 10-D it raises trustworthiness (0.908 → 0.935).
-- Plain AE at 2-D is unstable across seeds (distance correlation SD 0.12).
+- **At 2-D, the local term alone does not improve trustworthiness** (AE + local ≈ plain AE
+  on that metric, at every weight in the grid). Other metrics, including k-NN
+  preservation, need separate interpretation. At 10-D it raises trustworthiness (0.908 → 0.935).
+- Plain AE at 2-D is unstable across seeds (distance Spearman SD 0.12).
 - Cell-type accuracy is 0.62–0.69 for every method (overlapping T-cell labels), so it
   separates methods less than the structure metrics.
 
-Robustness: re-scoring global structure against the 2,000 genes instead of the 50 PCs
-(`scripts/check_reference_space.py`) keeps the method ranking (rank correlation 0.95 at 2-D,
-0.93 at 10-D).
+Robustness: on validation cells, seed 0, `scripts/check_reference_space.py` re-scores
+distance Spearman and triplet accuracy against the 2,000 genes instead of the 50 PCs.
+The distance-Spearman method rankings are largely preserved (rank correlation 0.95 at 2-D,
+0.93 at 10-D). This check covers only these two global metrics, this seed and the
+validation split; it does not establish robustness of local metrics, other seeds,
+test cells or new donors.
 
 ## Final test results (held-out cells)
 
 Scored once, after all 72 runs were final. Full table: `results/summary_test.csv`
 (mean ± SD over 5 seeds; fixed 10,000-cell test sample). Weights were chosen on validation.
 
-| Method | d | Trustworthiness | Distance corr. | Triplet acc. | k-NN pres. | Cell-type acc. |
+| Method | d | Trustworthiness | Distance Spearman | Triplet acc. | k-NN pres. | Cell-type acc. |
 |---|---|---|---|---|---|---|
 | t-SNE | 2 | **0.907** | 0.592 | 0.704 | **0.106** | 0.653 |
 | UMAP | 2 | 0.889 | 0.792 | 0.737 | 0.073 | 0.633 |
@@ -188,10 +195,11 @@ Scored once, after all 72 runs were final. Full table: `results/summary_test.csv
 - **10-D:** SP-AE is best on all four structure metrics, local and global, on held-out
   cells. PCA keeps the best cell-type accuracy (0.700 vs 0.688).
 - **2-D:** no method wins both sides. t-SNE leads on local structure, PCA on distance
-  correlation, SP-AE on triplet accuracy. The autoencoders sit between PCA and the
+  Spearman, SP-AE on triplet accuracy. The autoencoders sit between PCA and the
   neighbour methods.
-- The test results repeat the validation results: same ranking, no sign of overfitting
-  the weight choice.
+- The broad local/global pattern from validation remains on the fixed test split.
+  This single split does not establish an absence of overfitting or generalization
+  to new donors.
 
 **Generalization** (`results/generalization_test.csv`; change from training to test cells,
 averaged over seeds; both on 10,000-cell samples):
@@ -200,8 +208,39 @@ averaged over seeds; both on 10,000-cell samples):
 - At 10-D, UMAP (−0.046), AE + local (−0.044) and PaCMAP (−0.037) lose the most k-NN
   preservation; SP-AE loses −0.021, plain AE and AE + global about −0.01.
 - At 2-D, SP-AE has the smallest overall change of any method (mean absolute change 0.002).
-- The encoders map new cells with the same function they learned, so their scores carry
-  over; t-SNE's and UMAP's placement of new cells is an approximation, and it costs local structure.
+- New-cell placement differs across methods: PCA uses a linear transform; the AEs and
+  Parametric UMAP use trained encoders; t-SNE, UMAP and PaCMAP use approximate placement.
+  These descriptive gaps do not isolate a causal effect of the placement procedure.
+  A small gap can occur at low embedding quality, so interpret it alongside absolute
+  held-out scores.
+
+## Final analysis and documentation
+
+The additional analysis describes the existing scores without training models or
+choosing new settings on the test split. It uses only Python's standard library
+and the score tables already in this repository; Drive access and embeddings are
+not required.
+
+    python3 scripts/analyze_final_results.py --source-ref 06cf94833a30faba0323841acdd3307674df5b1b
+    python3 -m unittest discover -s tests -p test_analyze_final_results.py -v
+
+Derived tables and the report are written to `results/analysis/`, with source
+SHA-256 checksums recorded. The four original score tables are never rewritten.
+The analysis covers matched-weight validation comparisons, dimension-specific
+Pareto frontiers, 10-D differences against non-AE baselines and all other recorded
+configurations, the existing reference-space check, and signed train/test gaps.
+Final coefficients differ between versions; their comparison does not isolate
+causal synergy between loss terms.
+
+- [Derived analysis report](results/analysis/final_results_analysis.md)
+- [Analysis source](scripts/analyze_final_results.py) and [tests](tests/test_analyze_final_results.py)
+- [Experimental design and evidence boundaries](docs/EXPERIMENT_DESIGN.md)
+- [Mathematical supplement](docs/MATHEMATICAL_SUPPLEMENT.md)
+- [Research synthesis and prior-work comparison](docs/RESEARCH_SYNTHESIS.md)
+- [Independent Claude Code review](docs/CLAUDE_CODE_REVIEW.md)
+- [Pinned source snapshot](docs/SOURCE_SNAPSHOT.json)
+- [Cross-review and verification record](docs/CROSS_REVIEW_LOG.md)
+- [Editable final slide draft](https://docs.google.com/presentation/d/1e4OzDpW3J8Vh7kJp_FmQXgWnjMILZMHoVioKCpN-oLo/edit)
 
 ## Team rules
 
@@ -248,9 +287,10 @@ seeds), with gray lines along the autoencoder ablation once those runs are score
     python scripts/plot_tradeoff.py --d 10
     # -> tradeoff_d{d}_{split}_{x}_vs_{y}.png
 
-`scripts/plot_generalization.py`: change in trustworthiness and distance correlation from
+`scripts/plot_generalization.py`: change in trustworthiness and distance Spearman from
 training cells to validation cells (default) or test cells (`--split test`) per method
-(mean ± SD over seeds; closer to 0 = generalizes better). The test numbers match the
+(mean ± SD over seeds; closer to 0 means a smaller score change, not necessarily better
+absolute embedding quality). The test numbers match the
 `*_change` columns of `results/generalization_test.csv`. Caveat for the val version only:
 train is scored on a 10,000-cell sample and val on all 5,483 cells, and these metrics depend
 somewhat on the number of cells scored, so part of each val gap may come from sample size (the

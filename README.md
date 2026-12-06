@@ -116,9 +116,10 @@ On 10,000 cells one evaluation takes about 4 s and peaks around 2.5 GB of RAM.
 ## Figures
 
 All figure scripts save to `config.FIG_DIR` (the `figures/` folder on Drive) and take names
-and colors from `scripts/plot_style.py`. Add `--pdf` to any of them for a PDF copy. Metric
-plots use the validation split by default (`plot_tradeoff.py --split`, default `val`); use
-`--split test` only for the final pass. `plot_generalization.py` always compares train with val.
+and colors from `scripts/plot_style.py`. Add `--pdf` to any of them for a PDF copy.
+`plot_tradeoff.py` and `plot_embeddings.py` show the validation split by default (`--split`,
+default `val`); use `--split test` only for the final pass. `plot_generalization.py` always
+compares train with val.
 
 `scripts/plot_tradeoff.py`: local vs global structure, one point per method (mean ± SD over
 seeds), with gray lines along the autoencoder ablation once those runs are scored.
@@ -137,9 +138,11 @@ from sample size; the comparison between methods is still fair.
     python scripts/plot_generalization.py                                    # d=2
     # -> generalization_d{d}_val.png
 
-`scripts/plot_embeddings.py`: 2-D embedding of training cells next to test cells, with one
-fixed color per cell type across all methods. Runs without test embeddings (autoencoder runs
-before the final pass) show validation cells instead.
+`scripts/plot_embeddings.py`: 2-D embedding of training cells next to validation cells
+(default) or test cells (`--split test`), with one fixed color per cell type across all
+methods. With `--split test`, runs without test embeddings (autoencoder runs before the final
+pass) fall back to validation cells.
 
-    python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap   # seed 0
-    # -> {method}_d2_s{seed}.png
+    python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap                # seed 0, val
+    python scripts/plot_embeddings.py --methods pca,tsne,umap,pacmap,pumap --split test   # final pass
+    # -> {method}_d2_s{seed}_{split}.png

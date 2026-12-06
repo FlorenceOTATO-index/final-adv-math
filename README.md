@@ -83,6 +83,45 @@ for the architecture and ablations. Grid trials do not select a winning weight
 or export test embeddings. The team's common validation metrics select weights
 before final held-out evaluation.
 
+### Weight selection and final runs
+
+All autoencoder runs (grid and final) ran on one NVIDIA RTX 4070 (12 GB; PyTorch 2.11 + CUDA 12.8,
+Windows 11), so hardware is the same for every version. A dev5k GPU smoke test matched the CPU
+development runs: identical initial losses, best validation loss within 0.1% for 7 of 8 runs
+(ae_local 2-D about 6%, from GPU/CPU rounding differences).
+
+**Validation grid** (2-D, seed 0, 16 trials, 10.4 min of training):
+
+    python scripts/run_autoencoder.py --set full --grid --dims 2 --seeds 0 --device cuda
+    python scripts/run_metrics.py --set full --results-dir results/search/full
+
+Scores (validation only) are in `results/search/full/metrics/`, one row per trial in
+`results/summary_val_search_full.csv`. Leave `--emb-dir` at its default: the grid records
+already store the `search/full/` path.
+
+**Selection rule** (agreed before the scores were viewed): for each version, take the weight
+setting with the highest mean of validation trustworthiness and validation distance correlation;
+if two settings are within 0.005, take the smaller weights. 10-D reuses the 2-D weights (no
+separate search).
+
+| Version | λ_local | λ_global | Val score |
+|---|---|---|---|
+| `ae` | 0 | 0 | 0.8099 (no weights) |
+| `ae_local` | 0.1 | 0 | 0.7830 |
+| `ae_global` | 0 | 0.1 | 0.8584 |
+| `spae` | 0.1 | 10 | 0.8535 |
+
+**Final runs** (seeds 0-4, 2-D and 10-D, test embeddings exported):
+
+    python scripts/run_autoencoder.py --set full --versions ae --dims 2,10 --seeds 0,1,2,3,4 --device cuda --export-test
+    python scripts/run_autoencoder.py --set full --versions ae_local --dims 2,10 --seeds 0,1,2,3,4 --device cuda --lambda-local 0.1 --export-test
+    python scripts/run_autoencoder.py --set full --versions ae_global --dims 2,10 --seeds 0,1,2,3,4 --device cuda --lambda-global 0.1 --export-test
+    python scripts/run_autoencoder.py --set full --versions spae --dims 2,10 --seeds 0,1,2,3,4 --device cuda --lambda-local 0.1 --lambda-global 10 --export-test
+
+40 runs, 21.2 min of training in total (10.5-69.1 s per run); no run reached the 200-epoch
+limit. Seed 0 of every version reproduced its grid trial exactly, so GPU runs repeat with the
+same seed.
+
 ## Team rules
 
 - One codebase: run the same commit; fixes go into the repo, then everyone pulls.

@@ -45,10 +45,11 @@ def load_pcs(name, data_dir):
     return out
 
 
-def score_run(record, emb, d, include_test):
+def score_run(record, emb, d, include_test, splits=None):
     out = {}
     z_tr, y_tr = emb["emb_train"], d["y_train"]
-    splits = ["train", "val"] + (["test"] if include_test else [])
+    if splits is None:
+        splits = ["train", "val"] + (["test"] if include_test else [])
     for split in splits:
         z = emb[f"emb_{split}"]
         x, y = d[f"pcs_{split}"], d[f"y_{split}"]
@@ -100,6 +101,7 @@ def main():
         if not os.path.exists(emb_path):
             print(f"skip {name}: no embedding at {emb_path}", flush=True)
             continue
+        done = None
         if os.path.exists(out_path) and not args.redo:
             with open(out_path) as f:
                 done = json.load(f)
@@ -107,6 +109,14 @@ def main():
                 print(f"skip {name} (done)", flush=True)
                 continue
         emb = np.load(emb_path)
+        if done is not None:
+            # Train/val already scored: add only the test split, leaving the earlier scores untouched.
+            print(f"add test {name} ...", flush=True)
+            done["metrics"].update(score_run(record, emb, d, True, splits=["test"]))
+            with open(out_path, "w") as f:
+                json.dump(done, f, indent=2)
+            print(f"  wrote {out_path}", flush=True)
+            continue
         print(f"score {name} ...", flush=True)
         result = {
             "method": record["method"], "d": record["d"], "seed": record["seed"],

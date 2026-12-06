@@ -22,6 +22,15 @@
       "triplet_accuracy": 0.845347208324995,
       "celltype_accuracy": 0.6879445559000548,
       "metrics_time_s": 2.93
+    },
+    "test": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.07474,
+      "trustworthiness": 0.8882930762682157,
+      "distance_spearman": 0.9536159858264003,
+      "triplet_accuracy": 0.8510293499789928,
+      "celltype_accuracy": 0.6999,
+      "metrics_time_s": 9.05
     }
   },
   "run_record": "pca_d10_s0.json"

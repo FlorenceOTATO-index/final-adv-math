@@ -22,6 +22,15 @@
       "triplet_accuracy": 0.7358615169101461,
       "celltype_accuracy": 0.6374247674630676,
       "metrics_time_s": 2.33
+    },
+    "test": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.07338,
+      "trustworthiness": 0.8895075717361911,
+      "distance_spearman": 0.8009932818695388,
+      "triplet_accuracy": 0.7366404577556369,
+      "celltype_accuracy": 0.6309,
+      "metrics_time_s": 8.39
     }
   },
   "run_record": "umap_d2_s4.json"

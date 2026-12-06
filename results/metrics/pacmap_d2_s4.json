@@ -22,6 +22,15 @@
       "triplet_accuracy": 0.7505903542125275,
       "celltype_accuracy": 0.620098486230166,
       "metrics_time_s": 2.26
+    },
+    "test": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.07426,
+      "trustworthiness": 0.8766525905152988,
+      "distance_spearman": 0.8072753071497665,
+      "triplet_accuracy": 0.7518456275133545,
+      "celltype_accuracy": 0.6276,
+      "metrics_time_s": 8.02
     }
   },
   "run_record": "pacmap_d2_s4.json"

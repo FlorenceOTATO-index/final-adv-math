@@ -161,6 +161,48 @@ Robustness: re-scoring global structure against the 2,000 genes instead of the 5
 (`scripts/check_reference_space.py`) keeps the method ranking (rank correlation 0.95 at 2-D,
 0.93 at 10-D).
 
+## Final test results (held-out cells)
+
+Scored once, after all 72 runs were final. Full table: `results/summary_test.csv`
+(mean ± SD over 5 seeds; fixed 10,000-cell test sample). Weights were chosen on validation.
+
+| Method | d | Trustworthiness | Distance corr. | Triplet acc. | k-NN pres. | Cell-type acc. |
+|---|---|---|---|---|---|---|
+| t-SNE | 2 | **0.907** | 0.592 | 0.704 | **0.106** | 0.653 |
+| UMAP | 2 | 0.889 | 0.792 | 0.737 | 0.073 | 0.633 |
+| PaCMAP | 2 | 0.877 | 0.808 | 0.752 | 0.074 | 0.629 |
+| Parametric UMAP | 2 | 0.867 | 0.798 | 0.726 | 0.060 | 0.640 |
+| PCA | 2 | 0.789 | **0.901** | 0.785 | 0.021 | 0.642 |
+| AE | 2 | 0.851 | 0.721 ± 0.118 | 0.738 | 0.038 | **0.664** |
+| AE + local | 2 | 0.849 | 0.717 | 0.720 | 0.043 | 0.648 |
+| AE + global | 2 | 0.853 | 0.865 | 0.779 | 0.039 | 0.662 |
+| SP-AE | 2 | 0.837 | 0.880 | **0.795** | 0.032 | 0.651 |
+| UMAP | 10 | 0.941 | 0.827 | 0.751 | 0.122 | 0.654 |
+| PaCMAP | 10 | 0.924 | 0.828 | 0.760 | 0.105 | 0.641 |
+| PCA | 10 | 0.888 | 0.954 | 0.851 | 0.075 | **0.700** |
+| AE | 10 | 0.918 | 0.886 | 0.791 | 0.088 | 0.674 |
+| AE + local | 10 | 0.944 | 0.812 | 0.730 | 0.135 | 0.675 |
+| AE + global | 10 | 0.937 | 0.943 | 0.827 | 0.112 | 0.679 |
+| SP-AE | 10 | **0.953** | **0.962** | **0.861** | **0.173** | 0.688 |
+
+- **10-D:** SP-AE is best on all four structure metrics, local and global, on held-out
+  cells. PCA keeps the best cell-type accuracy (0.700 vs 0.688).
+- **2-D:** no method wins both sides. t-SNE leads on local structure, PCA on distance
+  correlation, SP-AE on triplet accuracy. The autoencoders sit between PCA and the
+  neighbour methods.
+- The test results repeat the validation results: same ranking, no sign of overfitting
+  the weight choice.
+
+**Generalization** (`results/generalization_test.csv`; change from training to test cells,
+averaged over seeds; both on 10,000-cell samples):
+
+- t-SNE loses the most on new cells at 2-D (k-NN preservation −0.070, trustworthiness −0.019).
+- At 10-D, UMAP (−0.046), AE + local (−0.044) and PaCMAP (−0.037) lose the most k-NN
+  preservation; SP-AE loses −0.021, plain AE and AE + global about −0.01.
+- At 2-D, SP-AE has the smallest overall change of any method (mean absolute change 0.002).
+- The encoders map new cells with the same function they learned, so their scores carry
+  over; t-SNE's and UMAP's placement of new cells is an approximation, and it costs local structure.
+
 ## Team rules
 
 - One codebase: run the same commit; fixes go into the repo, then everyone pulls.

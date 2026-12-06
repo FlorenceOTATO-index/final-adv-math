@@ -22,6 +22,15 @@
       "triplet_accuracy": 0.694786872123274,
       "celltype_accuracy": 0.6598577421119824,
       "metrics_time_s": 2.32
+    },
+    "test": {
+      "n_eval_cells": 10000,
+      "knn_preservation": 0.10554,
+      "trustworthiness": 0.9066359977965848,
+      "distance_spearman": 0.5932007727609581,
+      "triplet_accuracy": 0.7022587679811135,
+      "celltype_accuracy": 0.6532,
+      "metrics_time_s": 8.13
     }
   },
   "run_record": "tsne_d2_s2.json"

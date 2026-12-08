@@ -44,7 +44,15 @@ fitted on train+validation cells only and applied to test cells. `neighbors_trai
 on the 50 PCs; `load_set` also returns `neighbors_val`, built the same way within validation cells. `dev5k` (5,001 cells) and `sub20k`
 (19,999 cells) keep the same split, stratified by cell type. All settings are in `meta.json`.
 
-**To reproduce** (not needed; the processed data is already on Drive):
+**To reproduce** 
+Getting the data
+
+Processed data (used for all results): [Google Drive link]. Share access: anyone with the link can view.
+Raw data (public, 10x Genomics):
+Expression matrix (.tar.gz)
+Cell-type labels (.tsv)
+
+Put both files in a folder named raw/, unzip the matrix, then run python scripts/prepare_data.py to rebuild the processed files.
 
     mkdir -p raw && cd raw
     curl -L -O https://cf.10xgenomics.com/samples/cell-exp/1.1.0/fresh_68k_pbmc_donor_a/fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz

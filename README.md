@@ -47,10 +47,9 @@ on the 50 PCs; `load_set` also returns `neighbors_val`, built the same way withi
 **To reproduce** 
 Getting the data
 
-Processed data (used for all results): [Google Drive link]. Share access: anyone with the link can view.
 Raw data (public, 10x Genomics):
-Expression matrix (.tar.gz)
-Cell-type labels (.tsv)
+Expression matrix (.tar.gz): https://cf.10xgenomics.com/samples/cell-exp/1.1.0/fresh_68k_pbmc_donor_a/fresh_68k_pbmc_donor_a_filtered_gene_bc_matrices.tar.gz
+Cell-type labels (.tsv): https://raw.githubusercontent.com/10XGenomics/single-cell-3prime-paper/master/pbmc68k_analysis/68k_pbmc_barcodes_annotation.tsv
 
 Put both files in a folder named raw/, unzip the matrix, then run python scripts/prepare_data.py to rebuild the processed files.
 
